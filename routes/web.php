@@ -2,51 +2,135 @@
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\RekomendasiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PreferensiController;
+
 use App\Models\Pengguna;
+use App\Models\Film;
+use App\Models\Genre;
+use App\Models\Preferensi;
 
 
+// HALAMAN AWAL
 Route::get('/', function () {
     return view('welcome');
 });
 
 
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+// REGISTER PENGGUNA
+Route::get('/register', [AuthController::class, 'showRegister'])
+    ->name('register');
 
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::post('/register', [AuthController::class, 'register'])
+    ->name('register.post');
 
 
+// LOGIN PENGGUNA
+Route::get('/login', [AuthController::class, 'showLogin'])
+    ->name('login');
+
+Route::post('/login', [AuthController::class, 'login'])
+    ->name('login.post');
+
+
+// LOGIN ADMIN
+Route::get('/admin/login', [AuthController::class, 'showAdminLogin'])
+    ->name('admin.login');
+
+Route::post('/admin/login', [AuthController::class, 'loginAdmin'])
+    ->name('admin.login.post');
+
+
+// ROUTE SETELAH LOGIN
 Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // LOGOUT
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+
+
+    // DASHBOARD UTAMA
     Route::get('/dashboard', function () {
         /** @var Pengguna $user */
         $user = Auth::user();
-        return redirect()->route($user->isAdmin() ? 'admin.dashboard' : 'user.dashboard');
+
+        if ($user->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        return redirect()->route('user.dashboard');
+
     })->name('dashboard');
 
 
+    // REKOMENDASI FILM
     Route::get('/dashboard/rekomendasi', [RekomendasiController::class, 'index'])
         ->name('dashboard.rekomendasi');
-    Route::get('/preferensi', [PreferensiController::class, 'index'])->name('preferensi.index');
-    Route::post('/preferensi', [PreferensiController::class, 'store'])->name('preferensi.store');
 
+
+    // PREFERENSI PENGGUNA
+    Route::get('/preferensi', [PreferensiController::class, 'index'])
+        ->name('preferensi.index');
+
+    Route::post('/preferensi', [PreferensiController::class, 'store'])
+        ->name('preferensi.store');
+
+
+    // DASHBOARD PENGGUNA
     Route::get('/user/dashboard', function () {
         /** @var Pengguna $user */
         $user = Auth::user();
-        return 'Login Pengguna Berhasil: ' . e($user->nama) . ' (' . e($user->role) . ') '
-            . '<form method="POST" action="' . route('logout') . '">' . csrf_field()
-            . '<button type="submit">Logout</button></form>';
+
+        abort_unless($user->isPengguna(), 403);
+
+        return redirect()->route('preferensi.index');
+
     })->name('user.dashboard');
 
+
+    // DASHBOARD ADMIN
     Route::get('/admin/dashboard', function () {
         /** @var Pengguna $user */
         $user = Auth::user();
-        return 'Login Admin Berhasil: ' . e($user->nama) . ' (' . e($user->role) . ') '
-            . '<form method="POST" action="' . route('logout') . '">' . csrf_field()
-            . '<button type="submit">Logout</button></form>';
+
+        abort_unless($user->isAdmin(), 403);
+
+        // DATA STATISTIK
+        $totalFilm = Film::count();
+
+        $totalGenre = Genre::count();
+
+        $totalPengguna = Pengguna::where('role', 'pengguna')->count();
+
+        $totalPreferensi = Preferensi::count();
+
+
+        // 5 FILM TERBARU
+        $filmTerbaru = Film::orderByDesc('id_film')
+            ->take(5)
+            ->get();
+
+
+        // 5 PENGGUNA TERBARU
+        $penggunaTerbaru = Pengguna::where('role', 'pengguna')
+            ->orderByDesc('id_pengguna')
+            ->take(5)
+            ->get();
+
+
+        // TAMPILKAN DASHBOARD ADMIN
+        return view('admin.dashboard', compact(
+            'user',
+            'totalFilm',
+            'totalGenre',
+            'totalPengguna',
+            'totalPreferensi',
+            'filmTerbaru',
+            'penggunaTerbaru'
+        ));
+
     })->name('admin.dashboard');
+
 });
