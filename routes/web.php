@@ -12,6 +12,7 @@ use App\Models\Film;
 use App\Models\Genre;
 use App\Models\Preferensi;
 
+use App\Http\Controllers\Admin\FilmController;
 
 // HALAMAN AWAL
 // Route::get('/', function () {
@@ -45,6 +46,15 @@ Route::post('/admin/login', [AuthController::class, 'loginAdmin'])
 
 // ROUTE SETELAH LOGIN
 Route::middleware('auth')->group(function () {
+    // KELOLA DATA FILM ADMIN
+    Route::get('/admin/film', [FilmController::class, 'index'])
+        ->name('admin.film.index');
+
+    Route::get('/admin/film/tambah', [FilmController::class, 'create'])
+        ->name('admin.film.create');
+
+    Route::post('/admin/film', [FilmController::class, 'store'])
+        ->name('admin.film.store');
 
     // LOGOUT
     Route::post('/logout', [AuthController::class, 'logout'])
