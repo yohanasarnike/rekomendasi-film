@@ -292,12 +292,11 @@
     <!-- NAVBAR -->
     <nav class="navbar">
         <a href="{{ url('/') }}" class="logo">
-            CINEHYBRID
+            Rekomendasi Film
         </a>
 
         <a href="{{ url('/') }}" class="back-home">
-            <i class="fa-solid fa-arrow-left me-2"></i>
-            Back to Home
+            Beranda
         </a>
     </nav>
 
@@ -316,13 +315,10 @@
                     </div>
 
                     <h1 class="login-title">
-                        Welcome Back!
+                        Selamat Datang
                     </h1>
 
-                    <p class="login-description">
-                        Sign in to discover movies made for your taste.
-                        Your next favorite movie is waiting.
-                    </p>
+
 
                 </div>
 
@@ -343,7 +339,7 @@
                     <div class="mb-3">
 
                         <label for="email" class="form-label">
-                            Email Address
+                            Email 
                         </label>
 
                         <input
@@ -352,7 +348,7 @@
                             name="email"
                             class="form-control @error('email') is-invalid @enderror"
                             value="{{ old('email') }}"
-                            placeholder="Enter your email address"
+                            placeholder="Masukkan email anda"
                             required
                             autofocus
                         >
@@ -377,7 +373,7 @@
                             id="password"
                             name="password"
                             class="form-control @error('password') is-invalid @enderror"
-                            placeholder="Enter your password"
+                            placeholder="Masukkan password anda"
                             required
                         >
 
@@ -393,7 +389,7 @@
                     <button type="submit" class="btn btn-red w-100">
 
                         Sign In
-                        <i class="fa-solid fa-arrow-right ms-2"></i>
+
 
                     </button>
 
@@ -402,7 +398,7 @@
                     <!-- REGISTER LINK -->
                     <div class="text-center small text-secondary">
 
-                        Don't have an account?
+                        Belum punya akun?
 
                         <a href="{{ route('register') }}" class="register-link">
                             Sign Up

@@ -288,12 +288,12 @@
     <!-- NAVBAR -->
     <nav class="navbar">
         <a href="{{ url('/') }}" class="logo">
-            CINEHYBRID
+            Rekomendasi Film
         </a>
 
         <a href="{{ url('/') }}" class="back-home">
             {{-- <i class="fa-solid fa-arrow-left me-2"></i> --}}
-            Home
+            Beranda
         </a>
     </nav>
 

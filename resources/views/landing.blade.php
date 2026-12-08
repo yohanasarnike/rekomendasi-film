@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CineHybrid - Movie Recommendation System</title>
+    <title>Rekomendasi Film</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -32,6 +32,9 @@
             align-items: center;
             justify-content: space-between;
             z-index: 10;
+
+            /* TAMBAHAN ANIMASI NAVBAR */
+            animation: navbarEnter 1s ease both;
         }
 
         .logo {
@@ -74,12 +77,19 @@
                     rgba(30, 0, 5, .75),
                     #080808),
                 url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba') center/cover no-repeat;
+
+            /* TAMBAHAN ANIMASI BACKGROUND */
+            background-size: 100% 100%, 100% 100%;
+            animation: heroBackground 15s ease-in-out infinite alternate;
         }
 
         .hero-content {
             width: 100%;
             max-width: 850px;
             margin: 0 auto;
+
+            /* TAMBAHAN ANIMASI HERO */
+            animation: heroEntrance 1s ease both;
         }
 
         .hero h1 {
@@ -88,6 +98,9 @@
             line-height: 1.12;
             letter-spacing: -2px;
             margin-bottom: 22px;
+
+            /* TAMBAHAN ANIMASI JUDUL */
+            animation: fadeUp 1s ease .2s both;
         }
 
         .hero h1 span {
@@ -99,6 +112,9 @@
             color: #e5e5e5;
             margin-bottom: 35px;
             line-height: 1.5;
+
+            /* TAMBAHAN ANIMASI SUBTITLE */
+            animation: fadeUp 1s ease .5s both;
         }
 
         .description {
@@ -113,6 +129,9 @@
             justify-content: center;
             gap: 14px;
             flex-wrap: wrap;
+
+            /* TAMBAHAN ANIMASI TOMBOL */
+            animation: fadeUp 1s ease .8s both;
         }
 
         .btn {
@@ -127,17 +146,29 @@
         .btn-primary {
             background: #e50914;
             color: white;
+
+            /* TAMBAHAN TRANSISI TOMBOL */
+            transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 10px 30px rgba(229, 9, 20, .35);
         }
 
         .btn-outline {
             border: 1px solid rgba(255, 255, 255, .7);
             color: white;
             background: rgba(0, 0, 0, .3);
+
+            /* TAMBAHAN TRANSISI SIGN UP */
+            transition: all .3s ease;
         }
 
         .btn-outline:hover {
             background: white;
             color: black;
+            transform: translateY(-3px);
         }
 
         /* ABOUT */
@@ -194,6 +225,29 @@
         .feature-icon {
             font-size: 32px;
             margin-bottom: 18px;
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f52b35;
+            margin-bottom: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-icon svg {
+            width: 38px;
+            height: 38px;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            fill: none;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.12);
         }
 
         .feature-card h3 {
@@ -300,7 +354,6 @@
                 font-size: 13px;
             }
         }
-
 
         /* HP */
         @media (max-width: 480px) {
@@ -443,7 +496,6 @@
             }
         }
 
-
         /* SCROLL REVEAL ANIMATION */
         .reveal {
             opacity: 0;
@@ -467,12 +519,71 @@
             transition-delay: 0.3s;
         }
 
+        /* TAMBAHAN ANIMASI HERO DAN NAVBAR */
+        @keyframes navbarEnter {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heroEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heroBackground {
+            from {
+                background-size: 100% 100%, 100% 100%;
+            }
+
+            to {
+                background-size: 100% 100%, 110% 110%;
+            }
+        }
+
         /* Menghormati pengaturan pengurangan animasi */
         @media (prefers-reduced-motion: reduce) {
             .reveal {
                 opacity: 1;
                 transform: none;
                 transition: none;
+            }
+
+            .navbar,
+            .hero-content,
+            .hero h1,
+            .subtitle,
+            .hero-buttons {
+                animation: none;
+            }
+
+            .hero {
+                animation: none;
             }
         }
     </style>
@@ -502,13 +613,6 @@
                 Your preferences. Your movies. Your entertainment.
             </p>
 
-            {{-- <p class="description">
-                Temukan rekomendasi film yang sesuai dengan selera kamu.
-                CineHybrid menggabungkan metode Knowledge-Based dan
-                Content-Based Filtering untuk membantu kamu menemukan
-                film yang tepat.
-            </p> --}}
-
             <div class="hero-buttons">
                 <a href="{{ route('login') }}" class="btn btn-primary">
                     Mulai Sekarang
@@ -521,7 +625,7 @@
     <!-- ABOUT SECTION -->
     <section class="about reveal">
         <h2 class="section-title">
-            About <span>CineHybrid</span>
+            About <span> CineHybrid </span>
         </h2>
 
         <p class="about-text">
@@ -542,7 +646,12 @@
         <div class="feature-grid">
 
             <div class="feature-card reveal">
-                <div class="feature-icon">🎬</div>
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4" />
+                    </svg>
+                </div>
                 <h3>Movie Preferences</h3>
                 <p>
                     Pilih genre, tahun rilis, rating, bahasa,
@@ -551,7 +660,12 @@
             </div>
 
             <div class="feature-card reveal">
-                <div class="feature-icon">✨</div>
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z" />
+                        <path d="m19 14 1.1 2.9L23 18l-2.9 1.1L19 22l-1.1-2.9L15 18l2.9-1.1L19 14Z" />
+                    </svg>
+                </div>
                 <h3>Movie Recommendations</h3>
                 <p>
                     Temukan rekomendasi film berdasarkan
@@ -560,21 +674,26 @@
             </div>
 
             <div class="feature-card reveal">
-                <div class="feature-icon">❤️</div>
-                <h3>Favorite Movies</h3>
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-4-4" />
+                    </svg>
+                </div>
+                <h3>Movie Search</h3>
                 <p>
-                    Simpan film favorit agar lebih mudah
-                    ditemukan dan ditonton kembali.
+                    Cari film dengan mudah berdasarkan
+                    judul, genre, tahun rilis atau bahasa
                 </p>
             </div>
-
         </div>
     </section>
 
     <!-- FOOTER -->
     <footer>
-        © {{ date('Y') }} CineHybrid. Movie Recommendation System.
+        © {{ date('Y') }} Movie Recommendation System.
     </footer>
+
     <script>
         document.addEventListener("DOMContentLoaded", function() {
 
@@ -603,7 +722,6 @@
 
         });
     </script>
-
 
 </body>
 
