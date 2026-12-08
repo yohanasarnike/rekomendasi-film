@@ -27,6 +27,8 @@
             border-radius: 14px;
         }
 
+
+
         .movie-card {
             background-color: #1d1b1e;
             border: 1px solid #2f2c30;
@@ -49,6 +51,34 @@
             flex-shrink: 0;
             background-color: #121114;
             overflow: hidden;
+            position: relative;
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .favorite-btn:hover {
+            transform: scale(1.1);
+            color: #e50914;
+        }
+
+        .favorite-btn.active {
+            color: #e50914;
         }
 
         .movie-poster {
@@ -120,6 +150,7 @@
     </nav>
 
     <div class="container pb-5">
+        
         @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show small" role="alert">
                 {{ session('success') }}

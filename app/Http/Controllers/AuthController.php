@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pengguna;
+use App\Models\Preferensi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -50,6 +51,7 @@ class AuthController extends Controller
     }
 
     // PROSES LOGIN PENGGUNA
+    // PROSES LOGIN PENGGUNA
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -68,6 +70,20 @@ class AuthController extends Controller
         ])) {
             $request->session()->regenerate();
 
+            $pengguna = Auth::user();
+
+            // Periksa apakah pengguna sudah pernah memilih preferensi
+            $pernahMemilihPreferensi = Preferensi::where(
+                'id_pengguna',
+                $pengguna->id_pengguna
+            )->exists();
+
+            if ($pernahMemilihPreferensi) {
+                // Jika sudah pernah memilih, langsung ke dashboard
+                return redirect()->route('dashboard.rekomendasi');
+            }
+
+            // Jika belum pernah memilih, arahkan ke halaman preferensi
             return redirect()->route('preferensi.index');
         }
 

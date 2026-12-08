@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RekomendasiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PreferensiController;
-
+use App\Http\Controllers\FilmFavoritController;
 use App\Models\Pengguna;
 use App\Models\Film;
 use App\Models\Genre;
@@ -14,9 +14,9 @@ use App\Models\Preferensi;
 
 
 // HALAMAN AWAL
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('welcome');
+// });
 
 
 // REGISTER PENGGUNA
@@ -61,7 +61,6 @@ Route::middleware('auth')->group(function () {
         }
 
         return redirect()->route('user.dashboard');
-
     })->name('dashboard');
 
 
@@ -86,7 +85,6 @@ Route::middleware('auth')->group(function () {
         abort_unless($user->isPengguna(), 403);
 
         return redirect()->route('preferensi.index');
-
     })->name('user.dashboard');
 
 
@@ -130,7 +128,23 @@ Route::middleware('auth')->group(function () {
             'filmTerbaru',
             'penggunaTerbaru'
         ));
-
+        
     })->name('admin.dashboard');
+});
+
+Route::middleware('auth')->group(function () {
+
+    Route::post('/film/{id_film}/favorit',
+        [FilmFavoritController::class, 'store']
+    )->name('favorit.store');
+
+    Route::delete('/film/{id_film}/favorit',
+        [FilmFavoritController::class, 'destroy']
+    )->name('favorit.destroy');
 
 });
+
+Route::get('/', function () {
+    return view('landing');
+})->name('landing');
+
