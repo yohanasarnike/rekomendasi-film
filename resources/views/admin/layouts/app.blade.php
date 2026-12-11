@@ -496,7 +496,7 @@
 
     <!-- ===== SIDEBAR ===== -->
     <aside class="sidebar">
-        <div class="brand">CINE<span>HYBRID</span></div>
+        <div class="brand">VIBE<span>CINEMA</span></div>
 
         <div class="menu-label">MENU UTAMA</div>
 
@@ -532,7 +532,7 @@
             <div class="topbar">
                 <div>
                     <h5>@yield('heading')</h5>
-                    <small>@yield('subheading', 'Panel Administrator CineHybrid')</small>
+                    {{-- <small>@yield('subheading', 'Panel Administrator CineHybrid')</small> --}}
                 </div>
 
                 <div class="topbar-right">

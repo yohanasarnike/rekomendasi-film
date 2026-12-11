@@ -51,6 +51,15 @@
             color: #ffffff;
         }
 
+        .btn-red {
+            transition: .3s ease;
+        }
+
+        .btn-red:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(229, 9, 20, .2);
+        }
+
         .admin-icon {
             width: 65px;
             height: 65px;
@@ -60,6 +69,31 @@
             background-color: rgba(229, 9, 20, 0.12);
             border-radius: 50%;
             margin: 0 auto 15px;
+        }
+
+        /* ANIMATION */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animasi kartu login */
+        .card-auth {
+            animation: fadeUp .9s ease forwards;
+        }
+
+        /* Menghormati pengaturan reduce motion */
+        @media (prefers-reduced-motion: reduce) {
+            .card-auth {
+                animation: none;
+            }
         }
     </style>
 </head>
@@ -106,16 +140,9 @@
                                 Email Admin
                             </label>
 
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                class="form-control @error('email') is-invalid @enderror"
-                                value="{{ old('email') }}"
-                                placeholder="admin@email.com"
-                                required
-                                autofocus
-                            >
+                            <input type="email" id="email" name="email"
+                                class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}"
+                                placeholder="admin@email.com" required autofocus>
                         </div>
 
                         <div class="mb-4">
@@ -123,14 +150,8 @@
                                 Password
                             </label>
 
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                class="form-control"
-                                placeholder="Masukkan password"
-                                required
-                            >
+                            <input type="password" id="password" name="password" class="form-control"
+                                placeholder="Masukkan password" required>
                         </div>
 
                         <button type="submit" class="btn btn-red w-100 py-2 mb-3">
@@ -140,8 +161,7 @@
 
                         <div class="text-center small text-secondary">
                             Bukan admin?
-                            <a href="{{ route('login') }}"
-                               class="text-danger text-decoration-none fw-medium">
+                            <a href="{{ route('login') }}" class="text-danger text-decoration-none fw-medium">
                                 Login sebagai pengguna
                             </a>
                         </div>
@@ -155,4 +175,5 @@
     </div>
 
 </body>
+
 </html>

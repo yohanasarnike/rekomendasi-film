@@ -15,7 +15,7 @@
             d="M17 12v-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 13.5 22h-1A6.5 6.5 0 0 1 7 19.5L3.5 15a1.5 1.5 0 0 1 2.3-1.9L8 15" />
     </svg>
 @endsection
-@section('subheading', 'Pantau sistem rekomendasi film CineHybrid dari sini.')
+@section('subheading', 'Pantau sistem rekomendasi film VibeCinema dari sini.')
 
 @section('content')
 
