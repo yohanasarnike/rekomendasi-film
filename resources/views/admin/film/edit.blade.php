@@ -145,6 +145,8 @@
                 flex: 1;
             }
         }
+        
+        
     </style>
 
     <div class="mb-4">

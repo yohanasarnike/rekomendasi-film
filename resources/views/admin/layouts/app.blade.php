@@ -268,7 +268,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #c9c9d3;
+            color: #f60000a9;
             border: 1px solid #343440;
             border-radius: 10px;
             padding: 11px 20px;
