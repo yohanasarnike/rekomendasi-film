@@ -508,6 +508,11 @@
             <i class="fa-solid fa-film"></i> Kelola Data Film
         </a>
 
+        <a href="{{ route('admin.pengguna.index') }}"
+            class="{{ request()->routeIs('admin.pengguna.*') ? 'active' : '' }}">
+            <i class="fa-solid fa-users"></i> Kelola Data Pelanggan
+        </a>
+
         <div class="menu-label">AKUN</div>
 
         <form action="{{ route('logout') }}" method="POST" onsubmit="return confirm('Yakin ingin keluar?')">

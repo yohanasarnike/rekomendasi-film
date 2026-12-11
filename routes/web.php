@@ -12,7 +12,9 @@ use App\Models\Film;
 use App\Models\Genre;
 use App\Models\Preferensi;
 
+
 use App\Http\Controllers\Admin\FilmController;
+use App\Http\Controllers\Admin\PenggunaController;
 
 // HALAMAN AWAL
 // Route::get('/', function () {
@@ -46,6 +48,7 @@ Route::post('/admin/login', [AuthController::class, 'loginAdmin'])
 
 // ROUTE SETELAH LOGIN
 Route::middleware('auth')->group(function () {
+
     // KELOLA DATA FILM ADMIN
     Route::get('/admin/film', [FilmController::class, 'index'])
         ->name('admin.film.index');
@@ -55,6 +58,22 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/admin/film', [FilmController::class, 'store'])
         ->name('admin.film.store');
+
+    Route::get('/admin/film/{id}/edit', [FilmController::class, 'edit'])
+        ->name('admin.film.edit');
+
+    Route::put('/admin/film/{id}', [FilmController::class, 'update'])
+        ->name('admin.film.update');
+
+    Route::delete('/admin/film/{id}', [FilmController::class, 'destroy'])
+        ->name('admin.film.destroy');
+
+    // KELOLA DATA PELANGGAN
+    Route::get('/admin/pengguna', [PenggunaController::class, 'index'])
+        ->name('admin.pengguna.index');
+
+    Route::delete('/admin/pengguna/{id}', [PenggunaController::class, 'destroy'])
+        ->name('admin.pengguna.destroy');
 
     // LOGOUT
     Route::post('/logout', [AuthController::class, 'logout'])
@@ -138,17 +157,19 @@ Route::middleware('auth')->group(function () {
             'filmTerbaru',
             'penggunaTerbaru'
         ));
-        
+
     })->name('admin.dashboard');
 });
 
 Route::middleware('auth')->group(function () {
 
-    Route::post('/film/{id_film}/favorit',
+    Route::post(
+        '/film/{id_film}/favorit',
         [FilmFavoritController::class, 'store']
     )->name('favorit.store');
 
-    Route::delete('/film/{id_film}/favorit',
+    Route::delete(
+        '/film/{id_film}/favorit',
         [FilmFavoritController::class, 'destroy']
     )->name('favorit.destroy');
 
