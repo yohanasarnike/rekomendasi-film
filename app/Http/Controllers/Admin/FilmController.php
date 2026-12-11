@@ -48,6 +48,7 @@ class FilmController extends Controller
             'bahasa' => 'nullable|string|max:100',
             'genre' => 'required|array|min:1',
             'genre.*' => 'exists:genre,id_genre',
+            'platform' => 'required|string|max:255',
         ], [
             'judul_film.required' => 'Judul film wajib diisi.',
             'tahun_rilis.required' => 'Tahun rilis wajib diisi.',
@@ -78,6 +79,7 @@ class FilmController extends Controller
             'sinopsis_film' => $validated['sinopsis_film'] ?? null,
             'poster' => $posterPath,
             'bahasa' => $validated['bahasa'] ?? null,
+            'platform' => $validated['platform'],
         ]);
 
         $film->genres()->sync($validated['genre']);
@@ -113,6 +115,7 @@ class FilmController extends Controller
             'sinopsis_film' => 'required|string',
             'poster' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'bahasa' => 'required|string|max:100',
+            'platform' => 'required|string|max:255',
             'genre' => 'required|array|min:1',
             'genre.*' => 'exists:genre,id_genre',
         ], [
@@ -158,6 +161,7 @@ class FilmController extends Controller
             'sinopsis_film' => $validated['sinopsis_film'],
             'poster' => $posterPath,
             'bahasa' => $validated['bahasa'],
+            'platform' => $validated['platform'],
         ]);
 
         $film->genres()->sync($validated['genre']);

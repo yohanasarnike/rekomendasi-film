@@ -18,6 +18,7 @@ class Film extends Model
         'sinopsis_film',
         'poster',
         'bahasa',
+        'platform',
     ];
 
     public function genres()
