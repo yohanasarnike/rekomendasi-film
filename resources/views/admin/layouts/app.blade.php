@@ -510,7 +510,7 @@
 
         <a href="{{ route('admin.pengguna.index') }}"
             class="{{ request()->routeIs('admin.pengguna.*') ? 'active' : '' }}">
-            <i class="fa-solid fa-users"></i> Kelola Data Pelanggan
+            <i class="fa-solid fa-users"></i> Kelola Data Pengguna
         </a>
 
         <div class="menu-label">AKUN</div>
