@@ -288,7 +288,7 @@
     <!-- NAVBAR -->
     <nav class="navbar">
         <a href="{{ url('/') }}" class="logo">
-            Rekomendasi Film
+            VibeCinema
         </a>
 
         <a href="{{ url('/') }}" class="back-home">

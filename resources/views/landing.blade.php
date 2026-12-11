@@ -625,11 +625,11 @@
     <!-- ABOUT SECTION -->
     <section class="about reveal">
         <h2 class="section-title">
-            About <span> CineHybrid </span>
+            About <span> VibeCinema </span>
         </h2>
 
         <p class="about-text">
-            CineHybrid merupakan sistem rekomendasi film yang dirancang
+            VibeCinema merupakan sistem rekomendasi film yang dirancang
             untuk membantu pengguna menemukan film berdasarkan preferensi
             dan karakteristik film. Dengan menggabungkan Knowledge-Based
             Filtering dan Content-Based Filtering, sistem memberikan

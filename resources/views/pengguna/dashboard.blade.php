@@ -191,25 +191,6 @@
             pointer-events: none;
         }
 
-        .favorite-btn {
-            position: absolute;
-            top: 13px;
-            right: 13px;
-            width: 39px;
-            height: 39px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, .25);
-            background: rgba(0, 0, 0, .72);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            cursor: pointer;
-            transition: .25s;
-            z-index: 2;
-        }
-
         .favorite-btn:hover {
             transform: scale(1.12);
             color: #ff3441;
@@ -336,12 +317,22 @@
             border-top: 1px solid #393339;
         }
 
+        .movie-poster-wrap {
+            width: 100%;
+            aspect-ratio: 17 / 25;
+            flex-shrink: 0;
+            background-color: #121114;
+            overflow: hidden;
+            position: relative;
+        }
+
         .modal-poster {
             width: 100%;
-            max-height: 320px;
-            object-fit: contain;
+            aspect-ratio: 17/25 object-position: center;
             border-radius: 10px;
             background: #111;
+            display: block;
+
         }
 
         .detail-label {
@@ -577,6 +568,40 @@
                 scroll-behavior: auto !important;
             }
         }
+
+        /* PLATFORM STREAMING */
+        .platform-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .platform-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 13px;
+            background: #292529;
+            border: 1px solid #403840;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: .3s ease;
+        }
+
+        .platform-badge:hover {
+            background: #e50914;
+            border-color: #e50914;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .platform-empty {
+            color: #888;
+            font-size: 12px;
+        }
     </style>
 </head>
 
@@ -699,6 +724,27 @@
                 <h5 class="fw-bold text-white">Belum Ada Rekomendasi Film</h5>
             </div>
         @else
+            <!-- SEARCH DAN SORT -->
+            <div class="row g-3 mb-4 fade-in">
+
+                <div class="col-12 col-md-7">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="movieSearch" class="form-control search-input"
+                            placeholder="Cari judul film..." autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-5">
+                    <select id="sortMovies" class="form-select sort-select">
+                        <option value="rank">Urutan rekomendasi</option>
+                        <option value="score">Skor kecocokan tertinggi</option>
+                        <option value="rating">Rating tertinggi</option>
+                        <option value="year">Tahun terbaru</option>
+                    </select>
+                </div>
+
+            </div>
 
             <!-- CARD FILM -->
             <div class="row g-4" id="movieGrid">
@@ -775,17 +821,289 @@
                                         @endforeach
                                     </div>
                                 @endif
+
                                 <!-- SYNOPSIS -->
                                 <p class="movie-synopsis mb-3">
                                     {{ $film->sinopsis_film }}
                                 </p>
 
+                                <!-- DETAIL BUTTON -->
+                                <button type="button" class="btn btn-red w-100 detail-btn" data-bs-toggle="modal"
+                                    data-bs-target="#movieDetailModal" data-title="{{ $film->judul_film }}"
+                                    data-year="{{ $film->tahun_rilis }}" data-language="{{ $film->bahasa }}"
+                                    data-duration="{{ $film->durasi_film }}"
+                                    data-rating="{{ number_format((float) $film->rating, 1) }}"
+                                    data-poster="{{ $posterUrl }}" data-genres="{{ $genres }}"
+                                    data-synopsis="{{ $film->sinopsis_film }}"
+                                    data-platforms="{{ $film->platform ?? '' }}"
+                                    data-jaccard="{{ number_format($jaccard, 1) }}"
+                                    data-cosine="{{ number_format($cosine, 1) }}"
+                                    data-final="{{ number_format($finalScore, 1) }}">
+
+                                    <i class="fa-solid fa-circle-info me-2"></i>
+                                    Detail Film
+                                </button>
                             </div>
                         </div>
                     </div>
                 @endforeach
             </div>
+            <!-- SEARCH EMPTY STATE -->
+            <div id="searchEmpty" class="empty-state text-center mt-3" style="display:none;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h5 class="fw-bold text-white">Film Tidak Ditemukan</h5>
+                <p class="text-secondary small mb-0">
+                    Coba gunakan judul film yang berbeda.
+                </p>
+            </div>
         @endif
     </div>
+
+
+    <!-- MOVIE DETAIL MODAL -->
+    <div class="modal fade movie-modal" id="movieDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">
+                        <i class="fa-solid fa-film text-danger me-2"></i>
+                        Detail Film
+                    </h5>
+
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row g-4">
+
+                        <div class="col-12 col-md-4">
+                            <img src="" id="detailPoster" class="modal-poster" alt="Poster film">
+                        </div>
+
+                        <div class="col-12 col-md-8">
+
+                            <h4 class="fw-bold mb-2" id="detailTitle"></h4>
+
+                            <div class="d-flex flex-wrap gap-3 small text-secondary mb-3">
+                                <span>
+                                    <i class="fa-regular fa-calendar me-1"></i>
+                                    <span id="detailYear"></span>
+                                </span>
+
+                                <span>
+                                    <i class="fa-solid fa-star text-warning me-1"></i>
+                                    <span id="detailRating"></span>
+                                </span>
+
+                                <span>
+                                    <i class="fa-regular fa-clock me-1"></i>
+                                    <span id="detailDuration"></span> menit
+                                </span>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="detail-label mb-2">Genre</div>
+                                <div class="detail-value" id="detailGenres"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="detail-label mb-2">Bahasa</div>
+                                <div class="detail-value" id="detailLanguage"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="detail-label mb-2">Sinopsis</div>
+                                <p class="detail-value lh-lg mb-0" id="detailSynopsis"></p>
+                            </div>
+                            
+                            <!-- PLATFORM STREAMING -->
+                            <div class="mb-3">
+                                <div class="detail-label mb-2">
+                                    {{-- <i class="fa-solid fa-play text-danger me-1"></i> --}}
+                                    Tersedia di Platform
+                                </div>
+
+                                <div id="detailPlatforms" class="platform-list">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // =================================
+            // PENCARIAN FILM
+            // =================================
+
+            const searchInput = document.getElementById('movieSearch');
+            const movieGrid = document.getElementById('movieGrid');
+            const searchEmpty = document.getElementById('searchEmpty');
+            const movieCount = document.getElementById('movieCount');
+
+            function filterMovies() {
+                if (!searchInput || !movieGrid) return;
+
+                const keyword = searchInput.value.toLowerCase().trim();
+                const cards = movieGrid.querySelectorAll('.movie-item');
+
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const title = card.dataset.title || '';
+                    const isVisible = title.includes(keyword);
+
+                    card.style.display = isVisible ? '' : 'none';
+
+                    if (isVisible) visibleCount++;
+                });
+
+                movieCount.textContent = visibleCount;
+
+                if (searchEmpty) {
+                    searchEmpty.style.display =
+                        visibleCount === 0 ? 'block' : 'none';
+                }
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', filterMovies);
+            }
+
+
+            // =================================
+            // SORTING FILM
+            // =================================
+
+            const sortSelect = document.getElementById('sortMovies');
+
+            if (sortSelect && movieGrid) {
+
+                sortSelect.addEventListener('change', function() {
+
+                    const cards = Array.from(
+                        movieGrid.querySelectorAll('.movie-item')
+                    );
+
+                    const sortType = this.value;
+
+                    cards.sort((a, b) => {
+
+                        if (sortType === 'score') {
+                            return Number(b.dataset.score) - Number(a.dataset.score);
+                        }
+
+                        if (sortType === 'rating') {
+                            return Number(b.dataset.rating) - Number(a.dataset.rating);
+                        }
+
+                        if (sortType === 'year') {
+                            return Number(b.dataset.year) - Number(a.dataset.year);
+                        }
+
+                        return Number(a.dataset.rank) - Number(b.dataset.rank);
+                    });
+
+                    cards.forEach(card => movieGrid.appendChild(card));
+
+                    filterMovies();
+                });
+            }
+
+
+            // =================================
+            // MODAL DETAIL FILM
+            // =================================
+
+            const detailButtons = document.querySelectorAll('.detail-btn');
+
+            detailButtons.forEach(button => {
+
+                button.addEventListener('click', function() {
+
+                    const data = this.dataset;
+
+                    document.getElementById('detailTitle').textContent = data.title || '-';
+                    document.getElementById('detailYear').textContent = data.year || '-';
+                    document.getElementById('detailRating').textContent = data.rating || '-';
+                    document.getElementById('detailDuration').textContent = data.duration || '-';
+                    document.getElementById('detailLanguage').textContent = data.language || '-';
+                    document.getElementById('detailGenres').textContent = data.genres || '-';
+                    document.getElementById('detailSynopsis').textContent =
+                        data.synopsis || 'Sinopsis belum tersedia.';
+                    // =================================
+                    // PLATFORM STREAMING
+                    // =================================
+
+                    const platformContainer =
+                        document.getElementById('detailPlatforms');
+
+                    platformContainer.innerHTML = '';
+
+                    const platforms = (data.platforms || '')
+                        .split(',')
+                        .map(platform => platform.trim())
+                        .filter(platform => platform !== '');
+
+                    if (platforms.length > 0) {
+
+                        platforms.forEach(platform => {
+
+                            const badge = document.createElement('span');
+
+                            badge.className = 'platform-badge';
+
+                            const icon = document.createElement('i');
+                            icon.className = 'fa-solid fa-play';
+
+                            badge.appendChild(icon);
+                            badge.appendChild(
+                                document.createTextNode(platform)
+                            );
+
+                            platformContainer.appendChild(badge);
+
+                        });
+
+                    } else {
+
+                        const empty = document.createElement('span');
+
+                        empty.className = 'platform-empty';
+                        empty.textContent = 'Informasi platform belum tersedia.';
+
+                        platformContainer.appendChild(empty);
+
+                    }
+
+                    document.getElementById('detailPoster').src = data.poster || '';
+
+                    document.getElementById('detailJaccard').textContent =
+                        (data.jaccard || '0') + '%';
+
+                    document.getElementById('detailCosine').textContent =
+                        (data.cosine || '0') + '%';
+
+                    document.getElementById('detailFinal').textContent =
+                        (data.final || '0') + '%';
+                });
+            });
+
+        });
+    </script>
 </body>
 </html>
