@@ -458,7 +458,6 @@
             posterPreview.src = previewUrl;
             posterPreview.style.display = 'block';
             posterPreviewContainer.style.display = 'block';
-
             const noPoster = document.getElementById('noPoster');
 
             if (noPoster) {
@@ -466,7 +465,6 @@
             }
 
             previewLabel.textContent = 'Preview poster baru:';
-
         });
     </script>
 

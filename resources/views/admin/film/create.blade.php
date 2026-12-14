@@ -167,7 +167,9 @@
 
     <div class="panel p-4 form-card">
 
-        <form action="{{ route('admin.film.store') }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('admin.film.store') }}"
+         method="POST" 
+         enctype="multipart/form-data">
 
             @csrf
 

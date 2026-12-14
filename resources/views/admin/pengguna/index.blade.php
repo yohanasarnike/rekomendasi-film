@@ -1,11 +1,11 @@
 
 @extends('admin.layouts.app')
 
-@section('title', 'Kelola Data Pelanggan')
+@section('title', 'Kelola Data Pengguna')
 
-@section('heading', 'Kelola Data Pelanggan')
+@section('heading', 'Kelola Data Pengguna')
 
-@section('subheading', 'Lihat dan kelola data pelanggan CineHybrid.')
+@section('subheading', 'Lihat dan kelola data Pengguna CineHybrid.')
 
 @section('content')
 
@@ -184,7 +184,7 @@
 
     <div class="customer-total">
         <strong>{{ $totalPelanggan }}</strong>
-        Total pelanggan terdaftar
+        Total Pengguna terdaftar
     </div>
 
     <form action="{{ route('admin.pengguna.index') }}" method="GET" class="search-box">
@@ -192,7 +192,7 @@
             type="text"
             name="search"
             class="form-control"
-            placeholder="Cari nama atau email pelanggan..."
+            placeholder="Cari nama atau email pengguna..."
             value="{{ request('search') }}"
         >
 
@@ -218,7 +218,7 @@
             <thead>
                 <tr>
                     <th width="65">NO</th>
-                    <th>PELANGGAN</th>
+                    <th>PENGGUNA</th>
                     <th>EMAIL</th>
                     <th>ROLE</th>
                     <th width="100" class="text-center">AKSI</th>
@@ -257,7 +257,7 @@
 
                         <td>
                             <span class="customer-role">
-                                Pelanggan
+                                Pengguna
                             </span>
                         </td>
 
@@ -265,7 +265,7 @@
                             <button
                                 type="button"
                                 class="customer-action-btn"
-                                title="Hapus pelanggan"
+                                title="Hapus pengguna"
                                 data-bs-toggle="modal"
                                 data-bs-target="#deleteModal"
                                 data-id="{{ $item->id_pengguna }}"
@@ -282,13 +282,13 @@
                         <td colspan="5" class="empty-state">
                             <i class="fa-solid fa-users d-block"></i>
 
-                            <h6>Data pelanggan tidak ditemukan</h6>
+                            <h6>Data pengguna tidak ditemukan</h6>
 
                             <span>
                                 @if(request('search'))
                                     Coba gunakan kata kunci pencarian lainnya.
                                 @else
-                                    Belum ada pelanggan yang terdaftar.
+                                    Belum ada pengguna yang terdaftar.
                                 @endif
                             </span>
                         </td>
@@ -322,7 +322,7 @@
                 <h6 class="modal-title fw-bold">
                     <i class="fa-solid fa-triangle-exclamation me-2"
                        style="color: var(--brand-text)"></i>
-                    Hapus Data Pelanggan
+                    Hapus Data pengguna
                 </h6>
 
                 <button
@@ -334,11 +334,11 @@
             </div>
 
             <div class="modal-body">
-                Apakah kamu yakin ingin menghapus pelanggan
+                Apakah kamu yakin ingin menghapus pengguna
                 <strong id="customerName" class="text-white"></strong>?
 
                 <div class="mt-2 muted">
-                    Data pelanggan yang dihapus tidak dapat dikembalikan.
+                    Data pengguna yang dihapus tidak dapat dikembalikan.
                 </div>
             </div>
 

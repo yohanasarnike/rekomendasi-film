@@ -161,19 +161,7 @@ Route::middleware('auth')->group(function () {
     })->name('admin.dashboard');
 });
 
-Route::middleware('auth')->group(function () {
 
-    Route::post(
-        '/film/{id_film}/favorit',
-        [FilmFavoritController::class, 'store']
-    )->name('favorit.store');
-
-    Route::delete(
-        '/film/{id_film}/favorit',
-        [FilmFavoritController::class, 'destroy']
-    )->name('favorit.destroy');
-
-});
 
 Route::get('/', function () {
     return view('landing');
